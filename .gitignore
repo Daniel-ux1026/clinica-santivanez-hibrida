@@ -5,6 +5,8 @@ node_modules/
 referencias/
 tmp/
 backups/
+Entregables/
+docs/antecedentes-apf2/
 config/accesos-locales.txt
 config/accesos-azure*
 config/azure-*.parameters.json
@@ -15,10 +17,3 @@ __pycache__/
 *.pyc
 *.log
 .DS_Store
-docs/*.pdf
-docs/*.docx
-docs/distribucion-contribuciones.md
-docs/guion-sustentacion.md
-docs/revision-detallada-apf2.md
-scripts/*report*.py
-scripts/export-report.ps1

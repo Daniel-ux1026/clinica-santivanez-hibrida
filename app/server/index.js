@@ -50,7 +50,13 @@ async function session(req,res,next) {
 }
 const role=(...allowed)=>(req,res,next)=>allowed.includes(req.user.role)?next():fail(res,403,'Tu rol no permite esta acción');
 
-app.get('/health',async(req,res)=>{await pool.query('SELECT 1');res.json({status:'ok',mode,data:'synthetic'});});
+app.get('/health', async (_req, res) => {
+  await pool.query('SELECT 1');
+  if (process.env.LAB_REPLICA_HEADER === 'true') {
+    res.set('X-Laboratory-Replica', hash(process.env.HOSTNAME).slice(0, 8));
+  }
+  res.json({status:'ok',mode,data:'synthetic'});
+});
 if(mode==='public') {
   app.get('/api/catalog',(_req,res)=>res.json({doctors,hours,today:today(),daysAhead:30}));
   app.get('/api/availability',async(req,res)=>{

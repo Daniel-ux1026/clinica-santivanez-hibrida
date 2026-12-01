@@ -1,0 +1,15 @@
+services:
+  public-api:
+    ports: !reset []
+    environment: {LAB_REPLICA_HEADER: 'true'}
+  api-gateway:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    restart: unless-stopped
+    ports: ['${PRIVATE_BIND_IP:-10.60.20.4}:3000:8080']
+    volumes: [../final/gateway.conf:/etc/nginx/conf.d/default.conf:ro]
+    networks: [edge]
+    depends_on: {public-api: {condition: service_healthy}}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 96m
+    cpus: 0.25
