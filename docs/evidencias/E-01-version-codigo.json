@@ -7,7 +7,9 @@
     "infra/final/compose.yaml": "45259010e4107649ea209842a8ee61b607366c30180f2be23ff31f205cd36539",
     "infra/final/gateway.conf": "a9b40c7b7c9c6bc574a3ad7873ec38af324dba30437670bbd1ff946c75a97745",
     "monitoring/probe.py": "21cd0efcf9d233898a0f24322ab977411e29b2ff8a800ec8f5786494506c62a1",
-    "tests/exercise-final.py": "708f0287876f164ae5640115053d2f9208e9d7d1179ca31c229242a217f3ca00"
+    "tests/exercise-final.py": "708f0287876f164ae5640115053d2f9208e9d7d1179ca31c229242a217f3ca00",
+    "app/public/app.js": "052ab26ab1cfb7bfff1c9bef096fc7869afac2726bdba2e0fd6f96ac9e85a095",
+    "app/public/index.html": "b66bd341054c35635813361dc0cc9d5e473867392ff8f5534f6e53b237a6bd2b"
   },
   "comprobacionPendiente": {
     "archivo": "infra/final/verify.sh",
