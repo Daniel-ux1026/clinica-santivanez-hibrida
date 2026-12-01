@@ -9,12 +9,7 @@
     "monitoring/probe.py": "21cd0efcf9d233898a0f24322ab977411e29b2ff8a800ec8f5786494506c62a1",
     "tests/exercise-final.py": "708f0287876f164ae5640115053d2f9208e9d7d1179ca31c229242a217f3ca00",
     "app/public/app.js": "052ab26ab1cfb7bfff1c9bef096fc7869afac2726bdba2e0fd6f96ac9e85a095",
-    "app/public/index.html": "b66bd341054c35635813361dc0cc9d5e473867392ff8f5534f6e53b237a6bd2b"
-  },
-  "comprobacionPendiente": {
-    "archivo": "infra/final/verify.sh",
-    "ultimaHuellaEnVm": "a2fe81d4c87923270e32cd41ea9ea200e2a114af2f6339a0191b4f9ca7c8a394",
-    "huellaLocal": "ad91b4833af050f7ee059646a352acaa882b85acdcb432178bfe8ba9745cc08e",
-    "estado": "Comando de validación final en espera"
+    "app/public/index.html": "b66bd341054c35635813361dc0cc9d5e473867392ff8f5534f6e53b237a6bd2b",
+    "infra/final/verify.sh": "ad91b4833af050f7ee059646a352acaa882b85acdcb432178bfe8ba9745cc08e"
   }
 }

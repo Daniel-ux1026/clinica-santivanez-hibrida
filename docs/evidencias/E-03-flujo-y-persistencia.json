@@ -1,18 +1,224 @@
 {
-  "estado": "PARCIAL",
-  "entorno": "Azure, grupo rg-santivanez-pf",
-  "suite": {
-    "esperadas": 24,
-    "resultado": "La última ejecución integral quedó pendiente en Azure Run Command. Las ejecuciones anteriores no se contabilizan como aprobadas."
+  "functional": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "executedAt": "2026-12-01T02:00:14.092Z"
   },
-  "evidenciaActual": {
-    "flujoPublico": "E-09-flujo-publico.json",
-    "restauracion": "E-02-restauracion-apf2.json",
-    "saludYRecuperacionDelPersonal": "E-04-monitoreo-y-carga.json"
-  },
-  "antecedenteAPF2": "E-18-azure-pruebas.json, desplegado en el grupo de APF2. Incluye T14, T15, T20 y T22.",
-  "pendientes": [
-    "Repetir el tramo de personal de extremo a extremo.",
-    "Verificar recreación de las bases y permisos internos con la suite de la versión final."
-  ]
+  "restore": [
+    {
+      "service": "public-db",
+      "result": "PASS",
+      "rows": {
+        "bookings": 4,
+        "integration_commands": 2
+      }
+    },
+    {
+      "service": "clinical-db",
+      "result": "PASS",
+      "rows": {
+        "appointments": 4,
+        "clinical_records": 2,
+        "audit": 14
+      }
+    }
+  ],
+  "suiteEndToEndMs": 23043,
+  "apiPublicaACadenaClinica": "TCP bloqueado",
+  "persistencia": "T20: reserva confirmada y registro clínico comprobados tras recrear PostgreSQL",
+  "stats": [
+    {
+      "Name": "santivanez-azure-private-api-gateway-1",
+      "CPUPerc": "0.00%",
+      "MemUsage": "3.395MiB / 96MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-clinical-db-1",
+      "CPUPerc": "0.06%",
+      "MemUsage": "41.54MiB / 384MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-private-api-1",
+      "CPUPerc": "0.00%",
+      "MemUsage": "18.08MiB / 256MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-private-web-1",
+      "CPUPerc": "0.00%",
+      "MemUsage": "3.34MiB / 96MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-public-api-1",
+      "CPUPerc": "0.00%",
+      "MemUsage": "16.52MiB / 256MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-public-api-2",
+      "CPUPerc": "0.26%",
+      "MemUsage": "19.14MiB / 256MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-public-db-1",
+      "CPUPerc": "0.05%",
+      "MemUsage": "41.01MiB / 384MiB"
+    },
+    {
+      "Name": "santivanez-azure-private-sync-agent-1",
+      "CPUPerc": "0.12%",
+      "MemUsage": "16.07MiB / 256MiB"
+    }
+  ],
+  "workerLog": [
+    {
+      "event": "sync",
+      "imported": 1,
+      "delivered": 0
+    },
+    {
+      "event": "sync",
+      "imported": 0,
+      "delivered": 0
+    },
+    {
+      "event": "sync",
+      "imported": 0,
+      "delivered": 0
+    },
+    {
+      "event": "sync",
+      "imported": 0,
+      "delivered": 0
+    },
+    {
+      "event": "sync",
+      "imported": 0,
+      "delivered": 0
+    }
+  ],
+  "environment": "Azure VM privada hacia gateway TCP 3000 y portal privado en loopback; datos sintéticos; mismo conjunto de 24 comprobaciones",
+  "tests": [
+    {
+      "name": "T01 Salud de API pública y privada",
+      "result": "PASS",
+      "milliseconds": 19
+    },
+    {
+      "name": "T02 Catálogo de cinco especialidades",
+      "result": "PASS",
+      "milliseconds": 0
+    },
+    {
+      "name": "T03 Rechaza reserva sin aceptación del aviso",
+      "result": "PASS",
+      "milliseconds": 10
+    },
+    {
+      "name": "T04 Rechaza campos clínicos en la API pública",
+      "result": "PASS",
+      "milliseconds": 4
+    },
+    {
+      "name": "T05 Rechaza fecha fuera del horizonte",
+      "result": "PASS",
+      "milliseconds": 5
+    },
+    {
+      "name": "T06 Dos solicitudes concurrentes generan 201 y 409",
+      "result": "PASS",
+      "milliseconds": 22
+    },
+    {
+      "name": "T07 El UUID solo no permite consultar una reserva",
+      "result": "PASS",
+      "milliseconds": 5
+    },
+    {
+      "name": "T08 Clave incorrecta rechazada y clave válida aceptada",
+      "result": "PASS",
+      "milliseconds": 23
+    },
+    {
+      "name": "T09 El servicio público no expone historias ni integración por el gateway",
+      "result": "PASS",
+      "milliseconds": 6
+    },
+    {
+      "name": "T10 Acceso privado sin sesión rechazado",
+      "result": "PASS",
+      "milliseconds": 5
+    },
+    {
+      "name": "T11 Login inválido rechazado",
+      "result": "PASS",
+      "milliseconds": 73
+    },
+    {
+      "name": "T12 Sesión HttpOnly y SameSite Strict",
+      "result": "PASS",
+      "milliseconds": 104
+    },
+    {
+      "name": "T13 Recepción no consulta registros clínicos ni auditoría",
+      "result": "PASS",
+      "milliseconds": 7
+    },
+    {
+      "name": "T14 Sincronización pública a privada automática",
+      "result": "PASS",
+      "milliseconds": 1012
+    },
+    {
+      "name": "T15 Recepción confirma y el estado retorna al portal público",
+      "result": "PASS",
+      "milliseconds": 3027
+    },
+    {
+      "name": "T16 Médico consulta solo su registro asignado",
+      "result": "PASS",
+      "milliseconds": 62
+    },
+    {
+      "name": "T17 Médico no cambia estado de citas",
+      "result": "PASS",
+      "milliseconds": 3
+    },
+    {
+      "name": "T18 Administración ve auditoría y métricas sin acceso clínico",
+      "result": "PASS",
+      "milliseconds": 102
+    },
+    {
+      "name": "T19 Rechaza solicitud de origen ajeno",
+      "result": "PASS",
+      "milliseconds": 2
+    },
+    {
+      "name": "T20 Persistencia tras recrear los dos contenedores de base de datos",
+      "result": "PASS",
+      "milliseconds": 9287
+    },
+    {
+      "name": "T21 Cancelación autorizada e idempotente",
+      "result": "PASS",
+      "milliseconds": 88
+    },
+    {
+      "name": "T22 Cancelación sincronizada y horario liberado",
+      "result": "PASS",
+      "milliseconds": 1034
+    },
+    {
+      "name": "T23 Reintentos de sincronización no duplican la cita",
+      "result": "PASS",
+      "milliseconds": 4006
+    },
+    {
+      "name": "T24 Cierre de sesión invalida el acceso",
+      "result": "PASS",
+      "milliseconds": 19
+    }
+  ],
+  "administration": "SSH temporal desde vm-web-pf con clave firmada localmente",
+  "temporaryRulesRemoved": true
 }
