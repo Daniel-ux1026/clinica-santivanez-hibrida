@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-01T01:37:32.727374+00:00",
+  "entorno": "Azure, entrada HTTP externa",
+  "total": 7,
+  "passed": 7,
+  "tests": [
+    {
+      "name": "P01 Salud pública real",
+      "result": "PASS",
+      "milliseconds": 359
+    },
+    {
+      "name": "P02 Dos reservas simultáneas producen 201 y 409",
+      "result": "PASS",
+      "milliseconds": 319
+    },
+    {
+      "name": "P03 La consulta sin clave devuelve 401",
+      "result": "PASS",
+      "milliseconds": 286
+    },
+    {
+      "name": "P04 La consulta válida devuelve Solicitada",
+      "result": "PASS",
+      "milliseconds": 323
+    },
+    {
+      "name": "P05 La integración externa devuelve 404",
+      "result": "PASS",
+      "milliseconds": 293
+    },
+    {
+      "name": "P06 La cancelación se conserva al repetir la consulta",
+      "result": "PASS",
+      "milliseconds": 1340
+    },
+    {
+      "name": "P07 El horario cancelado queda disponible",
+      "result": "PASS",
+      "milliseconds": 373
+    }
+  ]
+}

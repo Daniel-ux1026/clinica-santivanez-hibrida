@@ -1,0 +1,18 @@
+{
+  "estado": "PARCIAL",
+  "entorno": "Azure, grupo rg-santivanez-pf",
+  "suite": {
+    "esperadas": 24,
+    "resultado": "La última ejecución integral quedó pendiente en Azure Run Command. Las ejecuciones anteriores no se contabilizan como aprobadas."
+  },
+  "evidenciaActual": {
+    "flujoPublico": "E-09-flujo-publico.json",
+    "restauracion": "E-02-restauracion-apf2.json",
+    "saludYRecuperacionDelPersonal": "E-04-monitoreo-y-carga.json"
+  },
+  "antecedenteAPF2": "E-18-azure-pruebas.json, desplegado en el grupo de APF2. Incluye T14, T15, T20 y T22.",
+  "pendientes": [
+    "Repetir el tramo de personal de extremo a extremo.",
+    "Verificar recreación de las bases y permisos internos con la suite de la versión final."
+  ]
+}

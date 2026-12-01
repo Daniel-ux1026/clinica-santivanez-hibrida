@@ -1,0 +1,19 @@
+{
+  "executedAt": "2026-12-01T01:15:37Z",
+  "durationMs": 13362,
+  "publicCounts": [
+    2,
+    1
+  ],
+  "clinicalCounts": [
+    2,
+    7,
+    2,
+    1,
+    0,
+    3
+  ],
+  "datasets": 2,
+  "matchedTables": 8,
+  "result": "PASS"
+}

@@ -1,0 +1,18 @@
+{
+  "basePublica": "ca0bc416e21185036e4dac3c82fc4f229b04ae9f",
+  "modificacionesAplicadas": {
+    "app/server/index.js": "865363074523c67ef53e4e4411ada51d4c865a5d1e1691521da068bf18d9093a",
+    "docker/nginx.conf.template": "82694104014fb10f9024b793ef00c8b534bf5ac691a95743b9b30accf4577a61",
+    "infra/final/activate.sh": "40e6530218cabf5a7fbe158343d2cab91ce05818fc7466ddf3d136a0d98626ec",
+    "infra/final/compose.yaml": "45259010e4107649ea209842a8ee61b607366c30180f2be23ff31f205cd36539",
+    "infra/final/gateway.conf": "a9b40c7b7c9c6bc574a3ad7873ec38af324dba30437670bbd1ff946c75a97745",
+    "monitoring/probe.py": "21cd0efcf9d233898a0f24322ab977411e29b2ff8a800ec8f5786494506c62a1",
+    "tests/exercise-final.py": "708f0287876f164ae5640115053d2f9208e9d7d1179ca31c229242a217f3ca00"
+  },
+  "comprobacionPendiente": {
+    "archivo": "infra/final/verify.sh",
+    "ultimaHuellaEnVm": "a2fe81d4c87923270e32cd41ea9ea200e2a114af2f6339a0191b4f9ca7c8a394",
+    "huellaLocal": "ad91b4833af050f7ee059646a352acaa882b85acdcb432178bfe8ba9745cc08e",
+    "estado": "Comando de validación final en espera"
+  }
+}

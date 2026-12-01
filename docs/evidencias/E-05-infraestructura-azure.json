@@ -1,0 +1,287 @@
+{
+  "verifiedAt": "2026-12-01T01:40:10.166537+00:00",
+  "group": "rg-santivanez-pf",
+  "region": "northcentralus",
+  "groupAPF2Exists": false,
+  "publicUrl": "http://santivanez-pf-bjc6ivepiobcy.northcentralus.cloudapp.azure.com",
+  "healthPublic": {
+    "status": 200,
+    "hasSyntheticLabel": true,
+    "hasReplicaHeader": false
+  },
+  "catalogPublic": {
+    "status": 200,
+    "hasSyntheticLabel": false,
+    "hasReplicaHeader": false
+  },
+  "integrationPublic": {
+    "status": 404
+  },
+  "vm": [
+    {
+      "hasPublicIp": false,
+      "name": "vm-private-pf",
+      "power": "VM running",
+      "privateIps": "10.60.20.4",
+      "size": "Standard_B2als_v2"
+    },
+    {
+      "hasPublicIp": true,
+      "name": "vm-web-pf",
+      "power": "VM running",
+      "privateIps": "10.60.10.4",
+      "size": "Standard_B2ats_v2"
+    }
+  ],
+  "virtualNetwork": {
+    "prefixes": [
+      "10.60.0.0/16"
+    ],
+    "subnets": [
+      {
+        "name": "public",
+        "nat": null,
+        "nsg": "nsg-public-pf",
+        "prefix": "10.60.10.0/24",
+        "route": "rt-public-pf"
+      },
+      {
+        "name": "private",
+        "nat": "nat-santivanez-pf",
+        "nsg": "nsg-private-pf",
+        "prefix": "10.60.20.0/24",
+        "route": "rt-private-pf"
+      }
+    ]
+  },
+  "routeTables": [
+    {
+      "name": "rt-private-pf",
+      "routes": [
+        {
+          "name": "explicit-egress-via-nat",
+          "nextHop": "Internet",
+          "prefix": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "name": "rt-public-pf",
+      "routes": [
+        {
+          "name": "internet-egress",
+          "nextHop": "Internet",
+          "prefix": "0.0.0.0/0"
+        }
+      ]
+    }
+  ],
+  "securityGroups": [
+    {
+      "name": "nsg-private-pf",
+      "rules": [
+        {
+          "access": "Allow",
+          "destination": "10.60.20.4",
+          "direction": "Inbound",
+          "name": "api-from-web-vm-only",
+          "port": "3000",
+          "priority": 100,
+          "source": "10.60.10.4"
+        },
+        {
+          "access": "Deny",
+          "destination": "*",
+          "direction": "Inbound",
+          "name": "deny-other-inbound",
+          "port": "*",
+          "priority": 4096,
+          "source": "*"
+        },
+        {
+          "access": "Allow",
+          "destination": "Internet",
+          "direction": "Outbound",
+          "name": "nat-updates-and-container-registry",
+          "port": null,
+          "priority": 120,
+          "source": "10.60.20.4"
+        },
+        {
+          "access": "Deny",
+          "destination": "*",
+          "direction": "Outbound",
+          "name": "deny-other-outbound",
+          "port": "*",
+          "priority": 4096,
+          "source": "*"
+        }
+      ]
+    },
+    {
+      "name": "nsg-public-pf",
+      "rules": [
+        {
+          "access": "Allow",
+          "destination": "10.60.10.4",
+          "direction": "Inbound",
+          "name": "web-http-synthetic",
+          "port": "80",
+          "priority": 100,
+          "source": "Internet"
+        },
+        {
+          "access": "Deny",
+          "destination": "*",
+          "direction": "Inbound",
+          "name": "deny-other-inbound",
+          "port": "*",
+          "priority": 4096,
+          "source": "*"
+        },
+        {
+          "access": "Allow",
+          "destination": "10.60.20.4",
+          "direction": "Outbound",
+          "name": "backend-api-only",
+          "port": "3000",
+          "priority": 100,
+          "source": "10.60.10.4"
+        },
+        {
+          "access": "Allow",
+          "destination": "Internet",
+          "direction": "Outbound",
+          "name": "updates-and-container-registry",
+          "port": null,
+          "priority": 120,
+          "source": "10.60.10.4"
+        },
+        {
+          "access": "Deny",
+          "destination": "*",
+          "direction": "Outbound",
+          "name": "deny-other-outbound",
+          "port": "*",
+          "priority": 4096,
+          "source": "*"
+        }
+      ]
+    }
+  ],
+  "disk": [
+    {
+      "capacityGiB": null,
+      "name": "disk-postgresql-pf",
+      "sku": "StandardSSD_LRS"
+    },
+    {
+      "capacityGiB": null,
+      "name": "vm-private-pf_OsDisk_1_2574e4bb0c3840a5a4dc579bbcbf1245",
+      "sku": "StandardSSD_LRS"
+    },
+    {
+      "capacityGiB": null,
+      "name": "vm-web-pf_disk1_a7d6c7a22f0e4270975d055881c699ce",
+      "sku": "StandardSSD_LRS"
+    }
+  ],
+  "resourceList": [
+    {
+      "name": "disk-postgresql-pf",
+      "type": "Microsoft.Compute/disks"
+    },
+    {
+      "name": "pip-nat-pf",
+      "type": "Microsoft.Network/publicIPAddresses"
+    },
+    {
+      "name": "rt-public-pf",
+      "type": "Microsoft.Network/routeTables"
+    },
+    {
+      "name": "pip-web-pf",
+      "type": "Microsoft.Network/publicIPAddresses"
+    },
+    {
+      "name": "nsg-public-pf",
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "name": "nsg-private-pf",
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "name": "rt-private-pf",
+      "type": "Microsoft.Network/routeTables"
+    },
+    {
+      "name": "nat-santivanez-pf",
+      "type": "Microsoft.Network/natGateways"
+    },
+    {
+      "name": "vnet-santivanez-pf",
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "name": "nic-web-pf",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "name": "nic-private-pf",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "name": "vm-private-pf",
+      "type": "Microsoft.Compute/virtualMachines"
+    },
+    {
+      "name": "vm-web-pf",
+      "type": "Microsoft.Compute/virtualMachines"
+    },
+    {
+      "name": "vm-private-pf_OsDisk_1_2574e4bb0c3840a5a4dc579bbcbf1245",
+      "type": "Microsoft.Compute/disks"
+    },
+    {
+      "name": "vm-web-pf_disk1_a7d6c7a22f0e4270975d055881c699ce",
+      "type": "Microsoft.Compute/disks"
+    },
+    {
+      "name": "shutdown-computevm-vm-web-pf",
+      "type": "Microsoft.DevTestLab/schedules"
+    },
+    {
+      "name": "shutdown-computevm-vm-private-pf",
+      "type": "Microsoft.DevTestLab/schedules"
+    },
+    {
+      "name": "vm-private-pf/bootstrap-pf",
+      "type": "Microsoft.Compute/virtualMachines/extensions"
+    },
+    {
+      "name": "vm-web-pf/bootstrap-pf",
+      "type": "Microsoft.Compute/virtualMachines/extensions"
+    },
+    {
+      "name": "vm-private-pf/pf-demo-functional",
+      "type": "Microsoft.Compute/virtualMachines/runCommands"
+    },
+    {
+      "name": "vm-private-pf/pf-diagnose-suite",
+      "type": "Microsoft.Compute/virtualMachines/runCommands"
+    },
+    {
+      "name": "vm-private-pf/pf-demo-functional-d01ce471",
+      "type": "Microsoft.Compute/virtualMachines/runCommands"
+    },
+    {
+      "name": "vm-private-pf/pf-demo-functional-918976c5",
+      "type": "Microsoft.Compute/virtualMachines/runCommands"
+    },
+    {
+      "name": "vm-private-pf/pf-demo-functional-e0c21b2b",
+      "type": "Microsoft.Compute/virtualMachines/runCommands"
+    }
+  ]
+}
