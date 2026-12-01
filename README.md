@@ -26,6 +26,7 @@ Citas en `http://localhost:8080`. Personal en `http://localhost:8081`. Accesos s
 4. Si se utiliza el respaldo particular de APF2, restaurarlo antes de activar el override final. Usar `restore-apf2.sh` solamente para el respaldo con las huellas preestablecidas, bajo Azure Run Command y parámetros protegidos. Se reemplazan tablas en el laboratorio. En una instalación limpia se inicializan datos sintéticos normalmente.
 
 ```powershell
+node scripts/setup-azure.mjs --commit=ca0bc416e21185036e4dac3c82fc4f229b04ae9f --public-vm-size=Standard_B2ats_v2 --private-vm-size=Standard_B2als_v2
 az group create -n rg-santivanez-pf -l northcentralus
 az deployment group validate -g rg-santivanez-pf --template-file infra/final/main.bicep --parameters '@config/azure-local.parameters.json'
 az deployment group create -g rg-santivanez-pf -n santivanez-pf-base --template-file infra/final/main.bicep --parameters '@config/azure-local.parameters.json'

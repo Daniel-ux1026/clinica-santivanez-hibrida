@@ -7,6 +7,7 @@ tmp/
 backups/
 Entregables/
 docs/antecedentes-apf2/
+docs/evidencias/E-06-version-y-contribuciones.json
 config/accesos-locales.txt
 config/accesos-azure*
 config/azure-*.parameters.json
